@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 
 from src.assembler import AssemblerError, assemble_to_ir
+from src.encoder import encode_program, format_bytes_hex
 from src.isa import Instruction
 
 
@@ -39,11 +40,15 @@ def format_instruction_ir(instruction: Instruction) -> str:
     return f"A={instruction.opcode}, B={instruction.operand}"
 
 
-def print_ir_test_output(instructions: list[Instruction]) -> None:
-    """Выводит промежуточное представление программы в тестовом режиме."""
+def print_test_output(
+    instructions: list[Instruction],
+    machine_code: bytes,
+) -> None:
+    """Выводит промежуточное представление и байты в тестовом режиме."""
     for index, instruction in enumerate(instructions):
         formatted = format_instruction_ir(instruction)
         print(f"[{index}] {formatted}")
+    print(f"Байты: {format_bytes_hex(machine_code)}")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -54,12 +59,16 @@ def main(argv: list[str] | None = None) -> int:
     try:
         source_text = args.input_file.read_text(encoding="utf-8")
         instructions = assemble_to_ir(source_text)
+        machine_code = encode_program(instructions)
+        args.output_file.parent.mkdir(parents=True, exist_ok=True)
+        args.output_file.write_bytes(machine_code)
     except (OSError, AssemblerError) as exc:
         print(f"Ошибка: {exc}", file=sys.stderr)
         return 1
 
+    print(f"Ассемблировано команд: {len(instructions)}")
     if args.test:
-        print_ir_test_output(instructions)
+        print_test_output(instructions, machine_code)
 
     return 0
 
