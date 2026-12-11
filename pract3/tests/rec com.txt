@@ -1,0 +1,2 @@
+run.bat asm tests\spec_sample.asm build\spec.bin --test
+run.bat vm build\copy.bin build\dump.csv 0:12

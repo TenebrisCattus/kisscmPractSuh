@@ -1,0 +1,3 @@
+run.bat asm tests\vector7_add19.asm build\vec7.bin --test
+
+run.bat vm build\vec7.bin build\vec7_dump.csv 10:16

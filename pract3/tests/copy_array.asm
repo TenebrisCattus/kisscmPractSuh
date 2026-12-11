@@ -1,0 +1,28 @@
+# Записываем 10, 20, 30 в адреса 0..2
+LOAD 0
+LOAD 10
+WRITE
+
+LOAD 1
+LOAD 20
+WRITE
+
+LOAD 2
+LOAD 30
+WRITE
+
+# Копируем из 0..2 в адреса 10..12
+LOAD 10
+LOAD 0
+READ
+WRITE
+
+LOAD 11
+LOAD 1
+READ
+WRITE
+
+LOAD 12
+LOAD 2
+READ
+WRITE

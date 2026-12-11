@@ -1,0 +1,2 @@
+run.bat asm tests\copy_array.asm build\copy.bin --test
+run.bat vm build\copy.bin build\dump.csv 0:12
