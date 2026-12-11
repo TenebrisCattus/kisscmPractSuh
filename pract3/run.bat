@@ -5,6 +5,7 @@ setlocal
 if "%~1"=="" goto usage
 if /I "%~1"=="test" goto run_tests
 if /I "%~1"=="asm" goto run_asm
+if /I "%~1"=="vm" goto run_vm
 
 :usage
 echo Использование:
@@ -19,4 +20,9 @@ exit /b %errorlevel%
 :run_asm
 shift
 python -m src.cli %1 %2 %3 %4
+exit /b %errorlevel%
+
+:run_vm
+shift
+python -m src.vm_cli %1 %2 %3
 exit /b %errorlevel%
