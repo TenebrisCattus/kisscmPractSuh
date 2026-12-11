@@ -28,7 +28,7 @@ def build_vector_add19_asm(values: list[int]) -> str:
         lines.append(f"LOAD {val}")
         lines.append("WRITE")
 
-    lines.append("# Поэлементное сложение с 19 и запись в новый вектор (10..16)")
+    lines.append("#Поэлементное сложение с 19 и запись в новый вектор (10-16)")
     for idx in range(VECTOR_LEN):
         src_addr = SRC_BASE + idx
         dst_addr = DST_BASE + idx
