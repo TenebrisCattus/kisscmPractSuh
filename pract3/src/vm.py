@@ -1,5 +1,6 @@
 """Виртуальная машина УВМ: память, стек, цикл выполнения и CSV-дамп."""
 
+from src.isa import COMMANDS, Instruction
 import csv
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -65,6 +66,10 @@ class VirtualMachine:
             self._check_address(address)
             self.data_memory[address] = value
             return
+            
+        if instruction.mnemonic == "ADD":
+            self._execute_add(instruction.operand)
+            return
 
         raise VMError(
             f"Команда {instruction.mnemonic} не поддерживается на этом этапе"
@@ -102,3 +107,13 @@ class VirtualMachine:
             writer.writerow(["address", "value"])
             for addr in range(start_addr, end_addr + 1):
                 writer.writerow([addr, self.data_memory[addr]])
+                
+    def _execute_add(self, offset: int | None) -> None:
+        """Выполняет команду сложения по спецификации УВМ (A=21)."""
+        if offset is None:
+            raise VMError("ADD требует смещение B")
+        base_address = self._pop_stack()
+        target_address = base_address + offset
+        self._check_address(target_address)
+        result = base_address + self.data_memory[target_address]
+        self.stack.append(result)
