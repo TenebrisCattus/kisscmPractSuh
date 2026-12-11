@@ -1,0 +1,8 @@
+run.bat asm tests\calc_example1.asm build\c1.bin
+run.bat vm build\c1.bin build\c1.csv 10:16
+
+run.bat asm tests\calc_example2.asm build\c2.bin
+run.bat vm build\c2.bin build\c2.csv 10:16
+
+run.bat asm tests\calc_example3.asm build\c3.bin
+run.bat vm build\c3.bin build\c3.csv 10:16
